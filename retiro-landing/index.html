@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retiro En el Corazón del Padre</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#fff1e2;
+--text-main:#732b25;
+--text-dark:#4a1a16;
+--text-light:#8c4a3f;
+--accent:#d89657;
+--accent-dark:#c07a3e;
+--accent-light:#e8b07a;
+--white:#ffffff;
+--dark:#3a1510;
+--accent-gradient:linear-gradient(135deg,#d89657,#c07a3e,#d89657);
+--btn-gradient:linear-gradient(135deg,#d89657,#e8b07a,#d89657);
+--font:'Baloo 2',cursive,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text-main);overflow-x:hidden;background:var(--bg)}
+
+/* ===== HERO ===== */
+.hero{
+background:var(--bg);
+position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center}
+
+/* --- Imagen de fondo con zoom loop + responsive --- */
+.hero-bg-image{
+position:absolute;inset:0;z-index:0;
+background-image:url('bg-hero.jpg'); /* ← DESKTOP: tu imagen horizontal */
+background-position:center;
+background-size:cover;
+background-repeat:no-repeat;
+opacity:0.9;
+animation:heroZoom 20s ease-in-out infinite alternate;
+will-change:transform;
+}
+
+@keyframes heroZoom{
+0%{transform:scale(1)}
+100%{transform:scale(1.08)}
+}
+
+/* En móvil: carga la imagen vertical adaptada */
+@media(max-width:768px){
+.hero-bg-image{
+background-image:url('bg-hero-mobile.jpg'); /* ← MÓVIL: tu imagen vertical */
+}
+}
+
+.hero-bg-overlay{display:none}
+
+.hero::before{content:'';position:absolute;inset:0;z-index:1;
+background:radial-gradient(ellipse at 30% 60%,rgba(216,150,87,0.06) 0%,transparent 50%),
+radial-gradient(ellipse at 70% 30%,rgba(216,150,87,0.04) 0%,transparent 50%)}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:200px;z-index:1;
+background:linear-gradient(to top,rgba(255,241,226,0.6),transparent);pointer-events:none}
+
+.hero-rays{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:800px;opacity:0.04;animation:rotateRays 60s linear infinite;z-index:1}
+.hero-rays::before,.hero-rays::after{content:'';position:absolute;inset:0;
+background:repeating-conic-gradient(from 0deg,transparent 0deg,rgba(216,150,87,0.4) 2deg,transparent 4deg);border-radius:50%}
+.hero-rays::after{animation:rotateRays 40s linear infinite reverse;opacity:0.5}
+@keyframes rotateRays{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+.hero-inner{max-width:1200px;margin:0 auto;padding:80px 24px;display:grid;
+grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:2}
+.hero-text{color:var(--text-main)}
+
+.hero-logo{margin-bottom:28px;display:flex;align-items:center}
+.hero-logo-container{display:flex;align-items:center;justify-content:center;
+background:none;border:none;overflow:visible}
+.hero-logo-container img{width:340px;height:auto;object-fit:contain;
+filter:drop-shadow(0 4px 24px rgba(216,150,87,0.2))}
+
+.hero h1{font-family:var(--font);font-size:clamp(2.2rem,5vw,3.6rem);
+line-height:1.15;margin-bottom:24px;font-weight:700;letter-spacing:-0.5px;color:var(--text-dark)}
+.hero h1 em{color:var(--accent);font-style:italic;position:relative;display:inline-block}
+.hero h1 em::after{content:'';position:absolute;bottom:2px;left:0;width:100%;height:2px;
+background:var(--accent-gradient);border-radius:2px;opacity:0.6}
+
+.hero-sub{font-size:1.05rem;line-height:1.8;color:var(--text-light);margin-bottom:20px;max-width:480px;font-weight:400}
+.hero-verse{font-family:var(--font);font-style:italic;font-size:1.1rem;
+color:var(--accent-dark);border-left:3px solid var(--accent);padding-left:16px;margin-bottom:32px;line-height:1.6;font-weight:400}
+.hero-verse cite{display:block;font-size:0.8rem;color:var(--text-light);margin-top:6px;font-style:normal;letter-spacing:1px}
+
+.hero-free-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(216,150,87,0.12);
+border:1px solid rgba(216,150,87,0.3);color:var(--accent-dark);padding:6px 16px;border-radius:20px;
+font-size:0.8rem;font-weight:700;letter-spacing:1px;margin-bottom:20px;text-transform:uppercase}
+
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:400px}
+.expert-container{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.expert-photo{width:100%;max-width:560px;position:relative;animation:heroFloat 5s ease-in-out infinite}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.expert-photo img{width:100%;height:auto;object-fit:contain;display:block;
+filter:drop-shadow(0 20px 40px rgba(115,43,37,0.15))}
+.expert-photo::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
+width:60%;height:18px;background:radial-gradient(ellipse,rgba(115,43,37,0.15),transparent 70%);
+border-radius:50%;animation:shadowPulse 5s ease-in-out infinite}
+@keyframes shadowPulse{0%,100%{transform:translateX(-50%) scaleX(1);opacity:0.7}50%{transform:translateX(-50%) scaleX(0.75);opacity:0.35}}
+
+.photo-ring{position:absolute;border-radius:50%;border:1px solid rgba(216,150,87,0.08);
+animation:ringPulse 4s ease-in-out infinite;top:50%;left:50%;transform:translate(-50%,-50%)}
+.photo-ring:nth-child(1){width:440px;height:440px}
+.photo-ring:nth-child(2){width:500px;height:500px;animation-delay:1s;border-color:rgba(216,150,87,0.05)}
+.photo-ring:nth-child(3){width:560px;height:560px;animation-delay:2s;border-color:rgba(216,150,87,0.04)}
+@keyframes ringPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}50%{transform:translate(-50%,-50%) scale(1.04);opacity:0.5}}
+
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+background:var(--btn-gradient);color:var(--white);padding:18px 42px;border-radius:50px;
+font-family:var(--font);font-size:1rem;font-weight:700;text-decoration:none;transition:all .35s;border:none;cursor:pointer;
+box-shadow:0 8px 30px rgba(216,150,87,0.3);text-transform:uppercase;letter-spacing:0.8px;position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);
+opacity:0;transition:opacity 0.3s}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 45px rgba(216,150,87,0.45);background:linear-gradient(135deg,#c07a3e,#d89657,#c07a3e)}
+.btn-primary:hover::before{opacity:1}
+
+.btn-secondary{display:inline-flex;align-items:center;gap:10px;background:transparent;
+border:2px solid rgba(216,150,87,0.4);color:var(--accent);padding:16px 36px;border-radius:50px;
+font-family:var(--font);font-size:0.95rem;font-weight:600;text-decoration:none;transition:all .3s;letter-spacing:0.5px}
+.btn-secondary:hover{border-color:var(--accent);background:rgba(216,150,87,0.1);transform:translateY(-2px)}
+
+/* ===== DIVIDER ===== */
+.divider{padding:20px 0;text-align:center;background:var(--text-dark);position:relative;overflow:hidden}
+.divider-inner{display:flex;align-items:center;justify-content:center;gap:20px;color:var(--accent);opacity:0.6}
+.divider-line{width:80px;height:1px;background:var(--accent-gradient)}
+.divider-icon{font-size:1.2rem}
+
+/* ===== SECTIONS ===== */
+section{padding:90px 24px;position:relative;overflow:hidden}
+.container{max-width:1100px;margin:0 auto;position:relative;z-index:2}
+.section-tag{display:inline-block;color:var(--accent);font-size:0.8rem;font-weight:700;
+letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:var(--font);font-size:clamp(1.8rem,3.5vw,2.8rem);
+text-align:center;line-height:1.25;margin-bottom:16px;color:var(--text-dark);font-weight:700}
+.section-title em{color:var(--text-main);font-style:italic}
+.section-sub{text-align:center;font-size:1.02rem;color:var(--text-light);max-width:580px;
+margin:0 auto 50px;line-height:1.75;font-weight:400}
+
+/* ===== EXPERIENCE ===== */
+.experience-section{background:var(--bg);position:relative}
+.experience-section::before{content:'';position:absolute;top:-60px;right:-60px;width:400px;height:400px;
+background:radial-gradient(circle,rgba(216,150,87,0.06),transparent 70%);pointer-events:none}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px}
+.exp-card{background:var(--white);border-radius:20px;padding:36px 28px;text-align:center;
+position:relative;overflow:hidden;transition:all .4s;border:1px solid rgba(216,150,87,0.1)}
+.exp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;
+background:var(--accent-gradient);transform:scaleX(0);transition:transform .4s;transform-origin:left}
+.exp-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(115,43,37,0.08);border-color:var(--accent)}
+.exp-card:hover::before{transform:scaleX(1)}
+.exp-icon{width:64px;height:64px;border-radius:50%;
+background:linear-gradient(135deg,rgba(216,150,87,0.15),rgba(216,150,87,0.08));
+display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:1.6rem;
+transition:all .4s}
+.exp-card:hover .exp-icon{background:linear-gradient(135deg,rgba(216,150,87,0.25),rgba(216,150,87,0.12));transform:scale(1.08)}
+.exp-card h3{font-family:var(--font);font-size:1.15rem;font-weight:700;
+margin-bottom:10px;color:var(--text-dark)}
+.exp-card p{font-size:0.9rem;line-height:1.65;color:var(--text-light);font-weight:400}
+
+/* ===== TRANSFORMATION ===== */
+.transform-section{background:linear-gradient(160deg,#4a1a16 0%,#732b25 50%,#5a2019 100%);color:var(--white);position:relative}
+.transform-section::before{content:'';position:absolute;inset:0;
+background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d89657' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.transform-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.transform-img{position:relative}
+.transform-img-frame{width:100%;max-width:420px;aspect-ratio:4/5;border-radius:24px;overflow:hidden;
+border:3px solid rgba(216,150,87,0.25);position:relative;margin:0 auto}
+.transform-img-frame::after{content:'';position:absolute;inset:0;
+background:linear-gradient(to top,rgba(58,21,16,0.4),transparent 50%);pointer-events:none}
+.transform-img-frame img{width:100%;height:100%;object-fit:cover}
+.transform-content h2{font-family:var(--font);font-size:2.2rem;margin-bottom:20px;line-height:1.2;font-weight:700}
+.transform-content h2 em{color:var(--accent);font-style:italic}
+.transform-items{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
+.t-item{display:flex;align-items:flex-start;gap:16px;padding:18px 20px;
+background:rgba(255,255,255,0.06);border-radius:14px;border:1px solid rgba(216,150,87,0.12);transition:all .3s}
+.t-item:hover{background:rgba(255,255,255,0.1);transform:translateX(6px);border-color:rgba(216,150,87,0.3)}
+.t-item .t-icon{color:var(--accent);font-size:1.2rem;flex-shrink:0;margin-top:2px}
+.t-item p{font-size:0.95rem;line-height:1.6;color:rgba(255,255,255,0.85);font-weight:400}
+
+/* ===== SCRIPTURE ===== */
+.scripture-section{background:var(--white);position:relative}
+.scripture-section::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+background:linear-gradient(to right,transparent,rgba(216,150,87,0.2),transparent)}
+.scripture-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:40px}
+.scripture-card{background:linear-gradient(160deg,var(--bg),var(--white));border-radius:20px;padding:32px 28px;
+position:relative;border:1px solid rgba(216,150,87,0.15);transition:all .4s}
+.scripture-card::before{content:'\201C';position:absolute;top:16px;left:20px;font-family:var(--font);
+font-size:4rem;color:rgba(115,43,37,0.08);line-height:1}
+.scripture-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(115,43,37,0.06);border-color:var(--accent)}
+.scripture-card blockquote{font-family:var(--font);font-size:1.05rem;font-style:italic;
+line-height:1.65;color:var(--text-dark);margin-bottom:12px;position:relative;z-index:1;font-weight:500}
+.scripture-card cite{font-family:var(--font);font-size:0.78rem;color:var(--accent);font-style:normal;
+font-weight:600;letter-spacing:0.5px}
+
+/* ===== AUDIENCE ===== */
+.audience-section{background:var(--bg);position:relative}
+.audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:800px;margin:0 auto 48px}
+.aud-card{display:flex;align-items:flex-start;gap:16px;background:var(--white);padding:24px;
+border-radius:16px;transition:all .3s;border:1px solid rgba(216,150,87,0.08)}
+.aud-card:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(115,43,37,0.06);border-color:var(--accent)}
+.aud-check{width:28px;height:28px;border-radius:50%;background:var(--accent);
+display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.75rem;flex-shrink:0;margin-top:2px}
+.aud-card p{font-size:0.95rem;line-height:1.6;color:var(--text-main);font-weight:400}
+
+/* ===== PROGRAM ===== */
+.program-section{background:linear-gradient(160deg,#3a1510,#4a1a16);color:var(--white);position:relative}
+.program-section .section-title{color:var(--white)}
+.program-section .section-title em{color:var(--accent)}
+.timeline{max-width:700px;margin:0 auto;position:relative}
+.timeline::before{content:'';position:absolute;left:28px;top:0;bottom:0;width:2px;
+background:linear-gradient(to bottom,rgba(216,150,87,0.3),rgba(216,150,87,0.05))}
+.tl-item{display:flex;gap:24px;margin-bottom:28px;position:relative}
+.tl-dot{width:14px;height:14px;border-radius:50%;background:var(--accent);flex-shrink:0;
+margin-top:6px;position:relative;left:22px;z-index:2;box-shadow:0 0 12px rgba(216,150,87,0.3)}
+.tl-content{background:rgba(255,255,255,0.05);border:1px solid rgba(216,150,87,0.12);
+border-radius:16px;padding:22px 24px;flex:1;transition:all .3s;margin-left:10px}
+.tl-content:hover{background:rgba(255,255,255,0.08);border-color:rgba(216,150,87,0.3)}
+.tl-time{font-size:0.78rem;color:var(--accent);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.tl-content h4{font-family:var(--font);font-size:1.1rem;font-weight:700;margin-bottom:6px}
+.tl-content p{font-size:0.88rem;color:rgba(255,255,255,0.6);line-height:1.5;font-weight:400}
+
+/* ===== SPEAKER ===== */
+.speaker-section{background:var(--white);position:relative}
+.speaker-inner{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:center}
+.speaker-img{width:100%;max-width:340px;aspect-ratio:3/4;border-radius:24px;overflow:hidden;
+position:relative;
+border:3px solid var(--accent);
+box-shadow:0 0 0 0 rgba(216,150,87,0),20px 20px 60px rgba(115,43,37,0.1);
+transition:all 0.5s cubic-bezier(0.23,1,0.32,1)}
+.speaker-img:hover{
+border-color:var(--accent-dark);
+box-shadow:0 0 30px rgba(216,150,87,0.35),0 0 60px rgba(216,150,87,0.15),20px 20px 60px rgba(115,43,37,0.12);
+transform:translateY(-6px) scale(1.02)}
+.speaker-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.speaker-img:hover img{transform:scale(1.04)}
+.speaker-name{font-family:var(--font);color:var(--accent);font-size:1rem;margin-bottom:14px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.speaker-section h2{font-family:var(--font);font-size:2.2rem;margin-bottom:20px;color:var(--text-dark);line-height:1.2;font-weight:700}
+.speaker-section p{color:var(--text-light);line-height:1.8;margin-bottom:14px;font-size:0.95rem;font-weight:400}
+
+/* ===== REGISTER ===== */
+.register-section{background:var(--bg);text-align:center;position:relative}
+.register-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(to right,transparent,rgba(216,150,87,0.2),transparent)}
+.register-box{max-width:540px;margin:0 auto;background:var(--white);border-radius:28px;
+padding:52px 44px;border:2px solid rgba(216,150,87,0.25);position:relative;
+box-shadow:0 24px 60px rgba(115,43,37,0.08)}
+.register-box::before{content:'\2728 EVENTO 100% GRATUITO';position:absolute;top:-18px;left:50%;
+transform:translateX(-50%);background:var(--accent);color:#fff;padding:8px 28px;border-radius:30px;
+font-size:0.82rem;font-weight:700;letter-spacing:1px;white-space:nowrap;font-family:var(--font)}
+.free-price{font-family:var(--font);font-size:3.5rem;font-weight:800;
+color:var(--text-dark);line-height:1;margin-bottom:4px}
+.free-sub{color:var(--text-light);font-size:0.92rem;margin-bottom:30px;font-weight:400}
+.register-includes{list-style:none;text-align:left;margin-bottom:36px}
+.register-includes li{padding:11px 0;font-size:0.95rem;display:flex;align-items:center;gap:12px;
+border-bottom:1px solid rgba(216,150,87,0.1);font-weight:500;color:var(--text-main)}
+.register-includes li:last-child{border:none}
+.register-includes .ic{color:var(--accent);font-size:1.1rem}
+
+/* ===== FAQ ===== */
+.faq-section{background:var(--white);position:relative}
+.faq-list{max-width:750px;margin:0 auto}
+.faq-item{background:var(--bg);border-radius:14px;margin-bottom:12px;overflow:hidden;
+border:1px solid rgba(216,150,87,0.08);transition:all .3s}
+.faq-item:hover{box-shadow:0 4px 20px rgba(115,43,37,0.04);border-color:rgba(216,150,87,0.2)}
+.faq-q{padding:22px 24px;cursor:pointer;display:flex;justify-content:space-between;
+align-items:center;font-weight:600;font-size:1rem;color:var(--text-dark);user-select:none}
+.faq-q .toggle{font-size:1.5rem;color:var(--accent);transition:transform .3s;font-weight:300}
+.faq-item.open .faq-q .toggle{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+.faq-item.open .faq-a{max-height:500px;padding:0 24px 22px}
+.faq-a p{color:var(--text-light);line-height:1.7;font-size:0.95rem;font-weight:400}
+
+/* ===== FINAL CTA ===== */
+.final-cta{background:linear-gradient(160deg,#4a1a16,#732b25,#5a2019);text-align:center;
+padding:100px 24px;color:var(--white);position:relative;overflow:hidden}
+.final-cta::before{content:'';position:absolute;inset:0;
+background:radial-gradient(ellipse at 50% 50%,rgba(216,150,87,0.06),transparent 60%)}
+.final-cta>*{position:relative;z-index:2}
+.final-cta h2{font-family:var(--font);font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:16px;font-weight:700}
+.final-cta h2 em{color:var(--accent);font-style:italic}
+.final-cta p{color:rgba(255,255,255,0.75);font-size:1.05rem;margin-bottom:36px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7;font-weight:400}
+.final-free-tag{display:inline-block;background:rgba(216,150,87,0.15);border:1px solid rgba(216,150,87,0.3);
+color:var(--accent);padding:6px 20px;border-radius:20px;font-size:0.82rem;font-weight:700;
+letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+
+footer{background:var(--dark);text-align:center;padding:28px;color:rgba(255,255,255,0.35);font-size:0.85rem}
+
+.sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;padding:12px 16px;
+background:rgba(74,26,22,0.97);backdrop-filter:blur(10px);z-index:100;text-align:center;
+border-top:2px solid var(--accent);box-shadow:0 -4px 20px rgba(0,0,0,0.3)}
+@media(max-width:768px){.sticky-cta{display:block}}
+.sticky-cta .btn-primary{width:100%;justify-content:center;padding:16px;font-size:0.92rem}
+
+.fade-up{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(0.23,1,0.32,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ===== COUNTER ===== */
+.counter-bar{background:var(--text-dark);padding:40px 24px;position:relative;overflow:hidden}
+.counter-bar::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(216,150,87,0.03),rgba(216,150,87,0.05),rgba(216,150,87,0.03));
+background-size:200% 100%;animation:shimmerBg 8s ease-in-out infinite}
+@keyframes shimmerBg{0%,100%{background-position:0% 0%}50%{background-position:100% 0%}}
+.counter-grid{max-width:800px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center;position:relative;z-index:2}
+.counter-item .c-num{font-family:var(--font);font-size:2.8rem;font-weight:800;
+color:var(--accent);line-height:1}
+.counter-item .c-label{font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+
+@media(max-width:768px){
+.hero-inner{grid-template-columns:1fr;text-align:center;padding:100px 24px 60px}
+.hero-visual{order:-1;min-height:300px}
+.hero-logo{justify-content:center}
+.hero-logo-container img{width:280px}
+.expert-photo{width:100%;max-width:480px}
+.photo-ring{display:none}
+.hero-sub{margin-left:auto;margin-right:auto}
+.hero-verse{text-align:left;display:inline-block}
+.exp-grid{grid-template-columns:1fr}
+.transform-grid{grid-template-columns:1fr}
+.transform-img{order:-1}
+.scripture-cards{grid-template-columns:1fr}
+.audience-grid{grid-template-columns:1fr}
+.speaker-inner{grid-template-columns:1fr;text-align:center}
+.speaker-img{margin:0 auto}
+.register-box{padding:40px 24px}
+.tl-item{gap:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-bg-image"></div>
+<div class="hero-bg-overlay"></div>
+<div class="hero-rays"></div>
+<div class="hero-inner">
+<div class="hero-text">
+<div class="hero-logo">
+<div class="hero-logo-container">
+<img src="LogoNegativo.svg" alt="Retiro En el Corazón del Padre">
+</div>
+</div>
+<h1>Descubre el refugio que tu alma ha estado buscando: <em>el Corazón del Padre</em></h1>
+<p class="hero-sub">Un retiro gratuito y profundo para soltar el peso que cargas, dejarte abrazar por Dios y experimentar la ternura de Su Sagrado Corazón.</p>
+<div class="hero-verse">
+"Vengan a mí todos los que están cansados y agobiados, y yo les daré descanso."
+<cite>— Mateo 11:28</cite>
+</div>
+<div class="hero-free-badge">🎁 Registro 100% gratuito</div>
+<br>
+<a href="#registro" class="btn-primary">Quiero registrarme gratis →</a>
+</div>
+<div class="hero-visual">
+<div class="photo-ring"></div>
+<div class="photo-ring"></div>
+<div class="photo-ring"></div>
+<div class="expert-container">
+<div class="expert-photo">
+<div class="placeholder">
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider">
+<div class="divider-inner">
+<div class="divider-line"></div>
+<span class="divider-icon">✝</span>
+<div class="divider-line"></div>
+<span style="font-family:var(--font);font-size:0.9rem;font-style:italic">En el Corazón del Padre</span>
+<div class="divider-line"></div>
+<span class="divider-icon">✝</span>
+<div class="divider-line"></div>
+</div>
+</div>
+
+<!-- COUNTER -->
+<div class="counter-bar">
+<div class="counter-grid">
+<div class="counter-item fade-up"><div class="c-num">3</div><div class="c-label">Días de retiro</div></div>
+<div class="counter-item fade-up"><div class="c-num">100%</div><div class="c-label">ONLINE</div></div>
+<div class="counter-item fade-up"><div class="c-num">100%</div><div class="c-label">GRATUITO</div></div>
+</div>
+</div>
+
+<!-- EXPERIENCE -->
+<section class="experience-section">
+<div class="container">
+<div class="section-tag" style="text-align:center;display:block">Lo que vivirás</div>
+<h2 class="section-title fade-up">Una experiencia diseñada para <em>transformar tu corazón</em></h2>
+<p class="section-sub fade-up">Cada momento del retiro está pensado para acercarte al Corazón de Jesús y dejarte sanar por Su amor</p>
+<div class="exp-grid">
+<div class="exp-card fade-up">
+<div class="exp-icon">🕯️</div>
+<h3>Adoración eucarística guiada</h3>
+<p>Momentos de silencio profundo ante el Santísimo para escuchar la voz de Dios que habla a tu corazón herido.</p>
+</div>
+<div class="exp-card fade-up">
+<div class="exp-icon">📖</div>
+<h3>Conferencias de sanación interior</h3>
+<p>Enseñanzas poderosas sobre la devoción al Sagrado Corazón y cómo Su misericordia transforma nuestras heridas más profundas.</p>
+</div>
+<div class="exp-card fade-up">
+<div class="exp-icon">🤝</div>
+<h3>Acompañamiento espiritual</h3>
+<p>Espacios de dirección espiritual personal para que no camines solo este proceso de encuentro con el Padre.</p>
+</div>
+<div class="exp-card fade-up">
+<div class="exp-icon">💧</div>
+<h3>Sacramento de la Reconciliación</h3>
+<p>Un momento privilegiado para experimentar la misericordia de Dios y soltar todo aquello que te impide ser libre.</p>
+</div>
+<div class="exp-card fade-up">
+<div class="exp-icon">🎵</div>
+<h3>Alabanza y oración comunitaria</h3>
+<p>Cantos y oración desde el corazón que te conectarán con la presencia del Espíritu Santo en medio de la comunidad.</p>
+</div>
+<div class="exp-card fade-up">
+<div class="exp-icon">✍️</div>
+<h3>Ejercicios de reflexión personal</h3>
+<p>Dinámicas guiadas para descubrir las áreas de tu vida donde necesitas recibir el amor sanador del Corazón de Jesús.</p>
+</div>
+</div>
+<div style="text-align:center"><a href="#registro" class="btn-primary">Registrarme gratis →</a></div>
+</div>
+</section>
+
+<!-- TRANSFORMATION -->
+<section class="transform-section">
+<div class="container">
+<div class="transform-grid">
+<div class="transform-img fade-up">
+<div class="transform-img-frame">
+<img src="./img/sagrado-corazon.jpg" alt="Sagrado Corazón de Jesús" style="width:100%;height:100%;object-fit:cover">
+</div>
+</div>
+<div class="transform-content">
+<div class="section-tag" style="color:var(--accent)">La promesa del retiro</div>
+<h2 class="fade-up">Del agotamiento espiritual a <em>la paz de Su Corazón</em></h2>
+<div class="transform-items">
+<div class="t-item fade-up"><span class="t-icon">🔥</span><p>Pasarás de la <strong>sequedad espiritual</strong> a un encuentro real y profundo con el amor de Dios</p></div>
+<div class="t-item fade-up"><span class="t-icon">🔥</span><p>Descubrirás que <strong>no estás solo(a)</strong> en tus luchas: el Corazón de Jesús sufre contigo y te sostiene</p></div>
+<div class="t-item fade-up"><span class="t-icon">🔥</span><p>Aprenderás a <strong>soltar el control</strong> y descansar en la voluntad de un Padre que te ama con locura</p></div>
+<div class="t-item fade-up"><span class="t-icon">🔥</span><p>Regresarás a tu vida con <strong>herramientas concretas</strong> de oración y una relación renovada con Dios</p></div>
+</div>
+<a href="#registro" class="btn-secondary">Quiero registrarme gratis →</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SCRIPTURE -->
+<section class="scripture-section">
+<div class="container">
+<div class="section-tag" style="text-align:center;display:block">Desde Su Corazón</div>
+<h2 class="section-title fade-up">Palabras que <em>sanarán tu alma</em></h2>
+<p class="section-sub fade-up">El Sagrado Corazón de Jesús nos habla a través de Su Palabra con una ternura que no tiene igual</p>
+<div class="scripture-cards">
+<div class="scripture-card fade-up">
+<blockquote>"Con amor eterno te he amado; por eso te sigo con fidelidad."</blockquote>
+<cite>Jeremías 31:3</cite>
+</div>
+<div class="scripture-card fade-up">
+<blockquote>"Yo les daré un corazón nuevo, y les infundiré un espíritu nuevo."</blockquote>
+<cite>Ezequiel 36:26</cite>
+</div>
+<div class="scripture-card fade-up">
+<blockquote>"No temas, porque yo te he redimido; te he llamado por tu nombre, tú eres mío."</blockquote>
+<cite>Isaías 43:1</cite>
+</div>
+</div>
+</div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="audience-section">
+<div class="container">
+<div class="section-tag" style="text-align:center;display:block">¿Es para ti?</div>
+<h2 class="section-title fade-up">Este retiro es para ti si…</h2>
+<p class="section-sub fade-up">No importa dónde te encuentres en tu camino de fe, el Corazón de Jesús tiene algo reservado para ti</p>
+<div class="audience-grid">
+<div class="aud-card fade-up"><div class="aud-check">✓</div><p>Sientes que tu <strong>oración se ha vuelto rutinaria</strong> y anhelas un encuentro real con Dios</p></div>
+<div class="aud-card fade-up"><div class="aud-check">✓</div><p>Cargas con <strong>heridas del pasado</strong> que no has podido soltar y que afectan tu relación con Dios y con los demás</p></div>
+<div class="aud-card fade-up"><div class="aud-check">✓</div><p>Te cuesta <strong>confiar en Dios como Padre</strong> porque tus experiencias de paternidad fueron difíciles</p></div>
+<div class="aud-card fade-up"><div class="aud-check">✓</div><p>Necesitas un <strong>espacio de silencio</strong> para escuchar a Dios lejos del ruido del mundo</p></div>
+<div class="aud-card fade-up"><div class="aud-check">✓</div><p>Quieres profundizar en la <strong>devoción al Sagrado Corazón</strong> y entender Su amor misericordioso</p></div>
+<div class="aud-card fade-up"><div class="aud-check">✓</div><p>Sientes un <strong>llamado interior</strong> a algo más, pero no sabes cómo responder</p></div>
+</div>
+<div style="text-align:center"><a href="#registro" class="btn-primary">Sí, quiero registrarme gratis →</a></div>
+</div>
+</section>
+
+<!-- PROGRAM -->
+<section class="program-section">
+<div class="container">
+<div class="section-tag" style="text-align:center;display:block;color:var(--accent)">Programa del retiro</div>
+<h2 class="section-title fade-up">Tres días para <em>renacer en Su amor</em></h2>
+<p class="section-sub fade-up" style="color:rgba(255,255,255,0.6)">Un camino progresivo de encuentro, sanación y renovación espiritual</p>
+<div class="timeline">
+<div class="tl-item fade-up">
+<div class="tl-dot"></div>
+<div class="tl-content">
+<div class="tl-time">Día 1 — Lunes</div>
+<h4>El Corazón que te busca</h4>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+</div>
+</div>
+<div class="tl-item fade-up">
+<div class="tl-dot"></div>
+<div class="tl-content">
+<div class="tl-time">Día 2 — Miércoles</div>
+<h4>El Corazón que te sana</h4>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+</div>
+</div>
+<div class="tl-item fade-up">
+<div class="tl-dot"></div>
+<div class="tl-content">
+<div class="tl-time">Día 3 — Viernes</div>
+<h4>El Corazón que te envía</h4>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SPEAKER -->
+<section class="speaker-section">
+<div class="container">
+<div class="speaker-inner">
+<div class="speaker-img fade-up">
+<img src="RebecaBarba.jpg" alt="Rebeca Barba">
+</div>
+<div>
+<div class="speaker-name fade-up">Especialista en Teología del Cuerpo y Familias</div>
+<h2 class="fade-up">Rebeca Barba</h2>
+<p class="fade-up">Soy consagrada del Regnum Christi y promotora apasionada de la Teología del Cuerpo de San Juan Pablo II. A lo largo de los años, he acompañado a miles de personas a aprender a amarse, sanando su identidad y descubriendo el sueño de Dios para su vida.</p>
+<p class="fade-up">He dedicado mi vida al estudio profundo del ser humano, el amor y la sexualidad, formándome en la Universidad Anáhuac (México), el Ateneo Regina Apostolorum (Roma), la Universidad de Navarra (España), el Theology of the Body Institute (Philadelphia) y el John Paul II Healing Center (Tallahassee).</p>
+<p class="fade-up" style="color:var(--accent);font-style:italic;font-size:1.05rem">"Cuando dejas que el Corazón de Jesús toque el tuyo, todo se transforma."</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- REGISTER -->
+<section class="register-section" id="registro">
+<div class="container">
+<h2 class="section-title fade-up">Reserva tu lugar <em>sin costo</em></h2>
+<p class="section-sub fade-up">Este retiro es un regalo de Dios para ti. Solo necesitas decir "sí" y registrarte.</p>
+<div class="register-box fade-up">
+<p class="free-price">GRATIS</p>
+<p class="free-sub">Sin costo · Sin compromisos · Solo tu corazón abierto</p>
+<ul class="register-includes">
+<li><span class="ic">🔥</span> 3 días completos de retiro espiritual</li>
+<li><span class="ic">🔥</span> 100% ONLINE Y 100% GRATUITA</li>
+<li><span class="ic">🔥</span> Material de oración y reflexión personal</li>
+<li><span class="ic">🔥</span> Repetición disponible</li>
+</ul>
+<a href="#" class="btn-primary" style="width:100%;justify-content:center">Registrarme gratis ahora →</a>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+<div class="container">
+<h2 class="section-title fade-up">Preguntas <em>frecuentes</em></h2>
+<p class="section-sub fade-up">Todo lo que necesitas saber antes de dar este paso de fe</p>
+<div class="faq-list">
+<div class="faq-item"><div class="faq-q">¿El retiro realmente es gratuito? <span class="toggle">+</span></div><div class="faq-a"><p>Sí, completamente. Creemos que el encuentro con el Corazón de Jesús no debe tener barreras. Tu único "costo" es abrir tu corazón y dedicar estos tres días a Dios.</p></div></div>
+<div class="faq-item"><div class="faq-q">¿Necesito experiencia previa en retiros? <span class="toggle">+</span></div><div class="faq-a"><p>No. Este retiro está diseñado tanto para quienes nunca han vivido un retiro como para quienes buscan profundizar su vida espiritual. El Corazón de Jesús recibe a todos sin excepción.</p></div></div>
+<div class="faq-item"><div class="faq-q">¿Puedo participar de manera virtual? <span class="toggle">+</span></div><div class="faq-a"><p>Sí. Ofrecemos una modalidad online en vivo para quienes no pueden asistir presencialmente. Recibirás acceso a todas las conferencias, materiales y acompañamiento espiritual virtual.</p></div></div>
+<div class="faq-item"><div class="faq-q">¿Qué necesito para participar? <span class="toggle">+</span></div><div class="faq-a"><p>Solo necesitas registrarte con tu nombre y correo electrónico. Recibirás toda la información de acceso, horarios y materiales directamente en tu bandeja de entrada.</p></div></div>
+<div class="faq-item"><div class="faq-q">¿Habrá grabaciones disponibles? <span class="toggle">+</span></div><div class="faq-a"><p>Las conferencias principales estarán disponibles en replay por tiempo limitado después del retiro, para que puedas revivir cada momento a tu ritmo.</p></div></div>
+</div>
+</div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+<div class="final-free-tag">Evento 100% gratuito</div>
+<h2>El Corazón de Jesús <em>te está esperando</em></h2>
+<p>No es casualidad que estés aquí. Algo en tu interior sabe que este retiro es para ti. Da el paso. Él ya lo dio primero.</p>
+<a href="#registro" class="btn-primary">Quiero registrarme gratis →</a>
+</section>
+
+<div class="sticky-cta"><a href="#registro" class="btn-primary">Registrarme gratis al retiro →</a></div>
+
+<footer><p>© 2026 Retiro En el Corazón del Padre · Todos los derechos reservados</p></footer>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(q=>{
+q.addEventListener('click',()=>{
+const it=q.parentElement;
+document.querySelectorAll('.faq-item').forEach(i=>{if(i!==it)i.classList.remove('open')});
+it.classList.toggle('open');
+});
+});
+const obs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:0.15});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
